@@ -3,35 +3,85 @@
     "id": "r1",
     "name": "Bayou City Room",
     "capacity": 12,
-    "equipment": ["Projector", "Whiteboard", "Conference Phone"],
+    "equipment": [
+      "Projector",
+      "Whiteboard",
+      "Conference Phone"
+    ],
     "foodAllowed": true
   },
   {
     "id": "r2",
     "name": "Cullen Room",
     "capacity": 8,
-    "equipment": ["TV Screen", "Whiteboard"],
+    "equipment": [
+      "TV Screen",
+      "Whiteboard"
+    ],
     "foodAllowed": false
   },
   {
     "id": "r3",
     "name": "Rockwell Room",
     "capacity": 20,
-    "equipment": ["Projector", "Microphone", "Whiteboard"],
+    "equipment": [
+      "Projector",
+      "Microphone",
+      "Whiteboard"
+    ],
     "foodAllowed": true
   },
   {
     "id": "r4",
     "name": "Champion Room",
     "capacity": 6,
-    "equipment": ["TV Screen"],
+    "equipment": [
+      "TV Screen"
+    ],
     "foodAllowed": false
   },
   {
     "id": "r5",
     "name": "Cougar Den",
     "capacity": 30,
-    "equipment": ["Projector", "Stage Microphone", "Speakers"],
+    "equipment": [
+      "Projector",
+      "Stage Microphone",
+      "Speakers"
+    ],
+    "foodAllowed": true
+  },
+  {
+    "id": "t1",
+    "name": "Preview Room A",
+    "capacity": 10,
+    "equipment": [
+      "Projector",
+      "Whiteboard",
+      "Conference Phone",
+      "Video Conferencing",
+      "Microphone"
+    ],
+    "foodAllowed": true
+  },
+  {
+    "id": "t2",
+    "name": "Preview Room B With A Very Long Name",
+    "capacity": 4,
+    "equipment": [
+      "TV Screen"
+    ],
+    "foodAllowed": false
+  },
+  {
+    "id": "t3",
+    "name": "Preview Room C",
+    "capacity": 50,
+    "equipment": [
+      "Projector",
+      "Stage Microphone",
+      "Speakers"
+    ],
     "foodAllowed": true
   }
 ]

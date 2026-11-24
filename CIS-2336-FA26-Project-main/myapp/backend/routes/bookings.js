@@ -23,6 +23,7 @@ const { readData, writeData } = require("../utils/jsonStore");
 // GET /api/bookings
 router.get("/", (req, res) => {
   // TODO (Stage 2):
+  // req.read
   // 1. Read bookings.json using readData()
   // 2. Send it back with res.json(...)
 

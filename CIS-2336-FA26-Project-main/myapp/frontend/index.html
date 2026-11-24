@@ -3,29 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UH Student Center Room Booking</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>University of Houston</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap" rel="stylesheet" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=15" />
+
+  
 </head>
 <body>
   <nav class="navbar">
-    <span class="brand">UH Student Center Rooms</span>
+<img src="uh_red.png" alt="Site Logo">
+    <span class="brand">University <span style="font-size: 0.9em;"> of </span> <strong>Houston </strong> </span>
+    <form class="search" action="index.html" method="get">
+      <input type="search" name="q" placeholder="Search rooms..." aria-label="Search rooms">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+      </button>
+    </form>
     <a href="index.html" class="active">Home</a>
-    <a href="booking.html">Book a Room</a>
-    <a href="my-bookings.html">My Bookings</a>
+    <a href="booking.html">Book Room</a>
+    <a href="my-bookings.html">Bookings</a>
   </nav>
-
   <main>
-    <h1>Welcome!</h1>
-    <p>
-      Browse the meeting rooms available at the University of Houston
-      Student Center. Check each room's capacity, equipment, and food
-      policy before you book.
+    <h1>Student Center Bookings</h1>
+    <p class="intro">
+      Reserve a meeting room at the University of Houston Student Center. Browse the available rooms,
+      compare their capacity, equipment and food policy, and book the one that fits your group.
     </p>
+    <div class="rooms-layout">
+      <aside class="steps">
+        <table class="steps-table">
+          <thead>
+            <tr><th>Step</th><th>What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Browse rooms</td>
+              <td>Open the Student Center's list of available meeting rooms or use search bar.</td>
+            </tr>
+            <tr>
+              <td>2. Check each room</td>
+              <td>Before you choose a room, look at these details:
+                <ul>
+                  <li><strong>Capacity:</strong> the most people the room can hold</li>
+                  <li><strong>Equipment:</strong> the AV and tech it has (projector, screen, microphones, video conferencing)</li>
+                  <li><strong>Food policy:</strong> whether food and drinks are allowed, and whether you have to use an approved caterer</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>3. Compare</td>
+              <td>Narrow the list to rooms that work for your group size, equipment needs and catering plans.</td>
+            </tr>
+            <tr>
+              <td>4. Book</td>
+              <td>Submit a reservation for the room you picked.</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
 
-    <h2>Available Rooms</h2>
-    <div id="room-list" class="room-list">
-      <!-- Room cards are inserted here by js/rooms.js -->
-      <p>Loading rooms...</p>
+      <section class="rooms">
+        <h2>Available Rooms</h2>
+        <div class="room-head">
+          <span>Room</span><span>Capacity</span><span>Equipment</span><span>Food</span>
+        </div>
+        <div id="room-list" class="room-list">
+          <!-- Room cards are inserted here by js/rooms.js -->
+          <p>Loading rooms...</p>
+        </div>
+      </section>
     </div>
   </main>
 

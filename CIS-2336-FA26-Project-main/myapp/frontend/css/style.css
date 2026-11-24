@@ -10,36 +10,72 @@ body {
   color: #222;
 }
 
+/* Hero photo: full width, solid on the right, fading to the page color on the
+   left so the text sits on a clean background */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 420px;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, #f5f5f5 0%, #f5f5f5 30%, rgba(245, 245, 245, 0) 65%),
+    url('../student_center_hero.jpg');
+  background-size: 100% 100%, cover;
+  background-position: left, center 35%;
+  background-repeat: no-repeat;
+}
+
 main {
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: 1200px;
+  margin: 0;
   padding: 24px 16px;
 }
 
-h1, h2 {
-  color: #c8102e; /* UH red */
+h1 {
+  font-family: 'League Gothic', sans-serif;
+  font-size: 4rem;
+  color: #000413;
+  
 }
 
-/* ---------- Navigation bar ---------- */
+h2 {
+  font-family: 'League Gothic', sans-serif;
+  font-size: 2rem;
+  color: #0e0901; 
+}
+
+/* ---------- Navigation bar ---------- */ 
 nav.navbar {
-  background-color: #c8102e; /* UH red */
-  padding: 12px 24px;
+  font-family: 'Source Sans 3', sans-serif;
+  background-color: #960C22; /* \UH red */
+  width: 100%;  
+  min-height: 20px; 
+  box-sizing: border-box; 
+  padding: 12px 30px;
   display: flex;
   align-items: center;
   gap: 24px;
 }
 
+nav.navbar img {
+  height: 50px;
+  width: auto;
+}
+
 nav.navbar .brand {
   color: #fff;
-  font-weight: bold;
-  font-size: 1.2rem;
+  font-weight: Regular;
+  font-size: 1.8rem;
   margin-right: auto;
 }
 
 nav.navbar a {
   color: #fff;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 200;
 }
 
 nav.navbar a:hover,
@@ -47,30 +83,200 @@ nav.navbar a.active {
   text-decoration: underline;
 }
 
+/* ---------- Navigation bar search ---------- */ 
+
+
+nav.navbar .search {
+  display: flex;
+  align-items: center;
+  width: 250px;
+  height: 45px;
+  padding: 0 10px 0 12px;
+  border: 0px solid #ffffff00;
+  border-radius: 999px;
+  background: linear-gradient(to right, #960C22, #c8102e);
+  transform: translateY(-7px);
+}
+
+nav.navbar .search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+nav.navbar .search input::placeholder {
+  color: #f0c4cc;
+}
+
+nav.navbar .search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  line-height: 0;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+nav.navbar .search button svg {
+  width: 16px;
+  height: 20px;
+  display: block;
+  transform: translateY(-7px);
+}
+
+nav.navbar .search button:hover {
+  opacity: 0.75;
+}
+
+
+/* ---------- Steps + rooms side by side (index.html) ---------- */
+.intro {
+  font-family: 'Crimson Pro', serif; 
+ 
+  max-width: 700px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin-bottom: 80px;
+}
+
+.rooms-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.steps {
+  flex: 0 0 440px;
+}
+
+.steps-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 0.92rem;
+}
+
+.steps-table th {
+  background: #c8102e;
+  color: #fff;
+  text-align: left;
+  padding: 10px 12px;
+}
+
+.steps-table td {
+  padding: 10px 12px;
+  vertical-align: top;
+  border-top: 1px solid #ddd;
+}
+
+.steps-table td:first-child {
+  width: 130px;
+  font-weight: bold;
+  color: #000413;
+}
+
+.steps-table ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.rooms {
+  flex: 1;
+  min-width: 0;
+}
+
+.rooms h2 {
+  margin-top: 0;
+}
+
 /* ---------- Room cards (index.html) ---------- */
 .room-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 16px;
   margin-top: 16px;
 }
 
+/* Table-style columns shared by the header row and every room card */
+.room-head,
 .room-card {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 150px 110px 1fr 110px;
+  align-items: center;
+  column-gap: 16px;
+}
+
+.room-head {
+  font-family: 'Crimson Pro', serif;
+  max-width: 760px;
+  padding: 0 18px 6px;
+  font-weight: bold;
+  color: #000413;
+  border-bottom: 2px solid #c8102e;
+  margin-bottom: 12px;
+}
+
+.room-card {
+  font-family: 'Crimson Pro', serif;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  min-height: 80px;
+  color: #fff;
+  background: #c8102e;
+  border: 0px solid #080808; 
+  border-radius: 9px;
   padding: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.151);
 }
 
 .room-card h3 {
-  margin-top: 0;
-  color: #c8102e;
+  margin: 0;
+  min-width: 130px;
+  color: #FFF9D9;
+  -webkit-text-stroke: 0.5px rgba(180, 28, 28, 0.055);
+}
+
+.room-card p {
+  margin: 0;
+}
+
+/* Hide the inline labels, the header row names the columns instead */
+.room-card p strong {
+  display: none;
+}
+
+/* The standalone "Equipment:" label paragraph is replaced by the header row */
+.room-card p:nth-of-type(2) {
+  display: none;
 }
 
 .room-card ul {
   padding-left: 18px;
-  margin: 8px 0;
+  margin: 0;
+}
+
+.room-card .badge {
+  display: block;
+  justify-self: stretch;
+  text-align: center;
+}
+
+.room-head span:last-child {
+  text-align: center;
 }
 
 .badge {
@@ -93,6 +299,7 @@ nav.navbar a.active {
 
 /* ---------- Forms (booking.html) ---------- */
 form {
+ 
   background: #fff;
   border: 1px solid #ddd;
   border-radius: 8px;
