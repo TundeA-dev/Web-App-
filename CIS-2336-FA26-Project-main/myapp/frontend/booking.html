@@ -11,16 +11,22 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet" />
-  
+
 </head>
 <body>
-  <nav class="navbar">
-    <span class="brand">UH Student Center Rooms</span>
-    <a href="index.html">Home</a>
-    <a href="booking.html" class="active">Book a Room</a>
-    <a href="my-bookings.html">My Bookings</a>
+   <nav class="navbar">
+<img src="uh_red.png" alt="Site Logo">
+    <span class="brand">University <span style="font-size: 0.9em;"> of </span> <strong>Houston </strong> </span>
+    <form class="search" action="index.html" method="get">
+      <input type="search" name="q" placeholder="Search rooms..." aria-label="Search rooms">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+      </button>
+    </form>
+    <a href="index.html" class="active">Home</a>
+    <a href="booking.html">Book Room</a>
+    <a href="my-bookings.html">Bookings</a>
   </nav>
-
   <main>
     <h1>Book a Room</h1>
 
