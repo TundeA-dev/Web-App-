@@ -20,6 +20,8 @@ router.get("/", (req, res) => {
 // GET /api/rooms/:id
 router.get("/:id", (req, res) => {
   // TODO (Stage 2):
+  const rooms = readData("rooms.json")
+  
   // 1. Read rooms.json using readData()
   // 2. Find the room whose "id" matches req.params.id
   // 3. If found, res.json(room)

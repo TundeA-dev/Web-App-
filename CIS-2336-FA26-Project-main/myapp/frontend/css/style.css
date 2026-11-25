@@ -10,8 +10,7 @@ body {
   color: #222;
 }
 
-/* Hero photo: full width, solid on the right, fading to the page color on the
-   left so the text sits on a clean background */
+/* Photo background*/
 body::before {
   content: "";
   position: absolute;
