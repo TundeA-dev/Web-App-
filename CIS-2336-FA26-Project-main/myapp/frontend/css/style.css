@@ -148,6 +148,11 @@ nav.navbar .search button:hover {
   margin-bottom: 80px;
 }
 
+/* Let the home page use the full window width */
+main:has(.rooms-layout) {
+  max-width: none;
+}
+
 .rooms-layout {
   display: flex;
   align-items: flex-start;
@@ -203,37 +208,23 @@ nav.navbar .search button:hover {
 
 /* ---------- Room cards (index.html) ---------- */
 .room-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
   margin-top: 16px;
 }
 
-/* Table-style columns shared by the header row and every room card */
-.room-head,
-.room-card {
-  display: grid;
-  grid-template-columns: 150px 110px 1fr 110px;
-  align-items: center;
-  column-gap: 16px;
-}
-
+/* Column header isn't needed with side-by-side cards */
 .room-head {
-  font-family: 'Crimson Pro', serif;
-  max-width: 760px;
-  padding: 0 18px 6px;
-  font-weight: bold;
-  color: #000413;
-  border-bottom: 2px solid #c8102e;
-  margin-bottom: 12px;
+  display: none;
 }
 
 .room-card {
   font-family: 'Crimson Pro', serif;
-  align-items: center;
-  width: 100%;
-  max-width: 760px;
-  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   color: #fff;
   background: #c8102e;
   border: 0px solid #080808; 
@@ -244,7 +235,6 @@ nav.navbar .search button:hover {
 
 .room-card h3 {
   margin: 0;
-  min-width: 130px;
   color: #FFF9D9;
   -webkit-text-stroke: 0.5px rgba(180, 28, 28, 0.055);
 }
@@ -253,29 +243,25 @@ nav.navbar .search button:hover {
   margin: 0;
 }
 
-/* Hide the inline labels, the header row names the columns instead */
-.room-card p strong {
-  display: none;
-}
-
-/* The standalone "Equipment:" label paragraph is replaced by the header row */
-.room-card p:nth-of-type(2) {
-  display: none;
-}
-
 .room-card ul {
   padding-left: 18px;
   margin: 0;
 }
 
+/* Keeps the food badge at the bottom of each card */
 .room-card .badge {
-  display: block;
-  justify-self: stretch;
+  align-self: stretch;
+  margin-top: auto;
   text-align: center;
 }
 
-.room-head span:last-child {
-  text-align: center;
+.room-card.match {
+  outline: 4px solid #000413;
+}
+
+.search-note {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
 .badge {

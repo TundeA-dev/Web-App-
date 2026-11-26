@@ -26,23 +26,19 @@ async function getBookings() {
 }
 
 async function createBooking(bookingData) {
-
-  // bookingData looks like:
-  // { roomId, clubName, date, startTime, endTime, purpose }
-
+  // bookingData: { roomId, clubName, date, startTime, endTime, purpose }
   const response = await fetch("/api/bookings", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(bookingData),
-    });
+  });
 
-    return await response.json();
-
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
 }
 
 async function deleteBooking(id) {
- 
-  const response = await(`/api/bookings/${id}`, { method: "DELETE" });
-
+  const response = await fetch(`/api/bookings/${id}`, { method: "DELETE" });
   return await response.json();
 }

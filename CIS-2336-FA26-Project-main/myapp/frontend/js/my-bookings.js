@@ -5,24 +5,44 @@
 
 async function renderBookings() {
   const container = document.getElementById("bookings-list");
+  const [bookings, rooms] = await Promise.all([getBookings(), getRooms()]);
 
-  // TODO:
-  // 1. Call getBookings() from api.js
-  // 2. If there are no bookings, show a friendly message
-  // 3. Otherwise, build one .booking-item div per booking, each with:
-  //    - room name / id, club name, date, start-end time, purpose
-  //    - a "Cancel" button with a data-id attribute set to the booking id
-  // 4. Set container.innerHTML to the joined HTML
-  // 5. Attach click listeners to each "Cancel" button that call
-  //    handleCancelClick(bookingId)
+  if (bookings.length === 0) {
+    container.innerHTML = "<p>You have no bookings yet.</p>";
+    return;
+  }
 
-  container.innerHTML = "<p>TODO: implement renderBookings()</p>";
+  container.innerHTML = bookings
+    .map((b) => {
+      const room = rooms.find((r) => r.id === b.roomId);
+      return `
+        <div class="booking-item">
+          <div>
+            <strong>${escapeHtml(room ? room.name : b.roomId)}</strong>
+            <p>${escapeHtml(b.clubName)}</p>
+            <p>${escapeHtml(b.date)}, ${escapeHtml(b.startTime)} - ${escapeHtml(b.endTime)}</p>
+            <p>${escapeHtml(b.purpose)}</p>
+          </div>
+          <button data-id="${escapeHtml(b.id)}">Cancel</button>
+        </div>`;
+    })
+    .join("");
+
+  container.querySelectorAll("button[data-id]").forEach((button) => {
+    button.addEventListener("click", () => handleCancelClick(button.dataset.id));
+  });
+}
+
+// Keeps typed text from being read as HTML
+function escapeHtml(text = "") {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML.replace(/"/g, "&quot;");
 }
 
 async function handleCancelClick(bookingId) {
-  // TODO:
-  // 1. Call deleteBooking(bookingId) from api.js
-  // 2. Re-render the bookings list (call renderBookings() again)
+  await deleteBooking(bookingId);
+  await renderBookings();
 }
 
 document.addEventListener("DOMContentLoaded", renderBookings);

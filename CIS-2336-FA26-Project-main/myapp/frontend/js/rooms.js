@@ -14,7 +14,33 @@ async function renderRooms() {
     return;
   }
 
-  container.innerHTML = rooms.map(roomToCardHtml).join("");
+  // Search: matching rooms move to the top and get highlighted
+  const query = (new URLSearchParams(window.location.search).get("q") || "").trim();
+  const search = query.toLowerCase();
+  document.querySelector(".search input").value = query;
+
+  const isMatch = (room) =>
+    search !== "" &&
+    [room.name, room.capacity, ...room.equipment]
+      .join(" ")
+      .toLowerCase()
+      .includes(search);
+
+  const matches = rooms.filter(isMatch);
+  const others = rooms.filter((room) => !isMatch(room));
+
+  container.innerHTML = [...matches, ...others].map(roomToCardHtml).join("");
+
+  if (query) {
+    const cards = container.querySelectorAll(".room-card");
+    matches.forEach((room, i) => cards[i].classList.add("match"));
+
+    if (matches.length === 0) {
+      container.insertAdjacentHTML("afterbegin", '<p class="search-note">No rooms match your search.</p>');
+    }
+
+    container.scrollIntoView();
+  }
 }
 
 function roomToCardHtml(room) {

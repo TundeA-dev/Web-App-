@@ -6,28 +6,29 @@
 
 async function populateRoomSelect() {
   const select = document.getElementById("room-select");
+  const rooms = await getRooms();
 
-  // TODO:
-  // 1. Call getRooms() from api.js
-  // 2. For each room, create an <option value="ROOM_ID">ROOM_NAME</option>
-  // 3. Append the options to `select`
+  rooms.forEach((room) => {
+    select.add(new Option(room.name, room.id));
+  });
 }
 
-function handleBookingSubmit(event) {
+async function handleBookingSubmit(event) {
   event.preventDefault();
 
+  const form = event.target;
   const statusEl = document.getElementById("form-status");
+  const bookingData = Object.fromEntries(new FormData(form));
 
-  // TODO:
-  // 1. Read the form values (roomId, clubName, date, startTime, endTime, purpose)
-  //    Hint: use document.getElementById(...).value for each field
-  // 2. Build a bookingData object matching the shape described in api.js
-  // 3. Call createBooking(bookingData) from api.js
-  // 4. On success, show a message in statusEl (add class "success")
-  //    and consider resetting the form with event.target.reset()
-  // 5. On failure, show an error message in statusEl (add class "error")
-
-  statusEl.textContent = "TODO: implement handleBookingSubmit()";
+  try {
+    await createBooking(bookingData);
+    statusEl.textContent = "Booking saved!";
+    statusEl.className = "status-message success";
+    form.reset();
+  } catch (error) {
+    statusEl.textContent = "Could not save booking: " + error.message;
+    statusEl.className = "status-message error";
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
