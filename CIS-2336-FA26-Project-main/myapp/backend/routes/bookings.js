@@ -33,7 +33,24 @@ router.post("/", (req, res) => {
     return res.status(400).json({ error: "Missing required fields" });
   }
 
+  if (endTime <= startTime) {
+    return res.status(400).json({ error: "End time must be after start time" });
+  }
+
   const bookings = readData("bookings.json");
+
+  // no double booking
+  const taken = bookings.some(
+    (b) =>
+      b.roomId === roomId &&
+      b.date === date &&
+      startTime < b.endTime &&
+      endTime > b.startTime
+  );
+  if (taken) {
+    return res.status(409).json({ error: "That room is already booked then" });
+  }
+
   const newBooking = {
     id: Date.now().toString(),
     roomId, clubName, date, startTime, endTime, purpose,
